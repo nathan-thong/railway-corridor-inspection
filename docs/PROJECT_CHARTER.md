@@ -9,7 +9,7 @@
 | Owner | Nathan Thong |
 | Visibility | Public from inception |
 | Repository URL | https://github.com/nathan-thong/railway-corridor-inspection |
-| Status | Phase 1 setup; implementation and validation pending |
+| Status | Phase 1 accepted by oversight; Phase 2 supplied-reference and real annotation-consistency evaluation tested, final review requested |
 
 ## Mission
 
@@ -60,7 +60,7 @@ These are conceptual contracts. The implementation lead may select the simplest 
 | 6. Delivery | Repeatable build, CI and useful deployment | Fresh setup verification, CI evidence and demo |
 | 7. Extensions | Evidence-driven ML or multimodal processing | Comparison against the deterministic baseline |
 
-Phase 1 criteria are in [PHASE_1_ACCEPTANCE.md](PHASE_1_ACCEPTANCE.md). Later detailed acceptance criteria will be agreed as the baseline provides evidence.
+Phase 1 criteria are in [PHASE_1_ACCEPTANCE.md](PHASE_1_ACCEPTANCE.md). The [oversight decision](reviews/PHASE_1_OVERSIGHT.md) records acceptance and prerequisite findings. The [project plan](PROJECT_PLAN.md) records the council's recommended whole-project sequence and candidate acceptance criteria.
 
 ## Decision record
 
@@ -73,6 +73,9 @@ Phase 1 criteria are in [PHASE_1_ACCEPTANCE.md](PHASE_1_ACCEPTANCE.md). Later de
 | 2026-12-20 | Use a configurable demonstration envelope and explicit unknown states | Agreed in handoff |
 | 2026-12-20 | Use Python for core processing; defer ML/cloud expansion | Architecture direction, subject to starter compatibility |
 | 2026-12-20 | Use phase-specific agents with exclusive writing scopes and independent review | Initial coordination decision; adjustable by implementation lead |
+| 2026-12-20 | Accept the verified fresh ingestion baseline | Oversight approved; original starter tests and demo remain blocked, without delaying later work |
+| 2026-12-20 | Require a geometry data-quality gate and distinguish coordinate provenance | Oversight prerequisite based on malformed input findings and missing SNCF embedded CRS |
+| 2026-12-20 | Start with a supplied, directed single-track alignment and deterministic geometric projection | Council recommended and Nathan approved; automatic rail identification deferred until a credible baseline and evidence are available |
 
 For major new decisions, add the date, alternatives considered, choice, rationale and consequences. Record any change to a prior decision with the reason and evidence.
 

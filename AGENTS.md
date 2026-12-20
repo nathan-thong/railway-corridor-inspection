@@ -17,9 +17,9 @@ This is a non-operational demonstration. Do not claim railway safety certificati
 
 ## Current priority
 
-Phase 1 is the reproducible ingestion baseline. Run the starter's four tests and deterministic synthetic demo before changing the pipeline. Verify the availability, metadata and licence of a small railway LAZ/LAS file from SNCF; try SemanticRail3D-V2 if necessary. Complete whatever can be validated without external data and clearly mark unvalidated work.
+Phase 1's fresh baseline passed eight criteria and was accepted by oversight. The original starter tests and demonstration remain blocked by the unavailable archive. See [Phase 1 oversight](docs/reviews/PHASE_1_OVERSIGHT.md). Phase 2 has implemented the data-quality gate, reusable point access and coordinate provenance, synthetic projection fixtures, and a manually corroborated real supplied-reference evaluation. See [Phase 2 evidence](docs/reviews/PHASE_2.md). Obtain final milestone review before clearance work. Work from the [project plan](docs/PROJECT_PLAN.md) and the [domain glossary](GLOSSARY.md).
 
-Keep geometry, clearance analysis, dashboard, machine learning and cloud expansion in their appropriate later phases unless a small interface or test dependency is needed now.
+Keep clearance analysis, dashboard, machine learning and cloud expansion in their appropriate later phases unless a small interface or test dependency is needed now.
 
 ## Engineering practices
 
@@ -36,6 +36,8 @@ Keep geometry, clearance analysis, dashboard, machine learning and cloud expansi
 ## Delegation
 
 Use the role map in docs/AGENT_SETUP.md. Delegate bounded tasks when parallel work is useful and the runtime supports it. Give each writing agent an exclusive scope; keep unrelated writers off the same files. Return findings and tests to the implementation lead, who integrates and resolves conflicts. A reviewer works read-only until findings have been discussed.
+
+Explicitly select the assigned model when spawning an agent. Use `gpt-6-luna` for routine research, fixture and test work, documentation and tooling maintenance when available. Reserve Sol for core engineering and independent correctness review, and Astra for difficult unresolved problems. Record any required model escalation or availability fallback in the milestone handoff.
 
 Do not assume multiple agents improve a small task. Activate only the roles needed for the current milestone.
 

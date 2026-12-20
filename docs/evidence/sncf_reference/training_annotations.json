@@ -1,0 +1,162 @@
+{
+  "rule": "Manually selected ridge windows from unsmoothed training profiles; within station +/-0.5 m and offset centre +/-0.1 m, retain Z in [7.72,7.80] m. Report independent coordinate medians; reconstruct source XY from median station and offset.",
+  "limitations": "Candidate rail-head-like caps only. Window choices and elevation gate are manual and dataset-specific. Medians are not surveyed rail centres. Endpoint windows are truncated by extraction limits. No withheld stations used.",
+  "records": [
+    {
+      "training_station": 0,
+      "window_centre_offset": -3.1,
+      "count": 69,
+      "median_station": 0.26302739461933744,
+      "median_offset": -3.1102762959630383,
+      "median_z": 7.751,
+      "source_xyz": [
+        1701645.1224734194,
+        3111692.274586129,
+        7.751
+      ]
+    },
+    {
+      "training_station": 0,
+      "window_centre_offset": -1.6,
+      "count": 90,
+      "median_station": 0.26780540262589436,
+      "median_offset": -1.6011246010130056,
+      "median_z": 7.750500000000001,
+      "source_xyz": [
+        1701643.9144824382,
+        3111693.1791962422,
+        7.750500000000001
+      ]
+    },
+    {
+      "training_station": 4,
+      "window_centre_offset": -3.18,
+      "count": 140,
+      "median_station": 4.002990715198021,
+      "median_offset": -3.1981505528321517,
+      "median_z": 7.756,
+      "source_xyz": [
+        1701647.425272544,
+        3111695.2228336963,
+        7.756
+      ]
+    },
+    {
+      "training_station": 4,
+      "window_centre_offset": -1.67,
+      "count": 183,
+      "median_station": 3.9977440548715033,
+      "median_offset": -1.6932984656851158,
+      "median_z": 7.756,
+      "source_xyz": [
+        1701646.2147477968,
+        3111696.1168343495,
+        7.756
+      ]
+    },
+    {
+      "training_station": 8,
+      "window_centre_offset": -3.28,
+      "count": 170,
+      "median_station": 7.998661450435003,
+      "median_offset": -3.2955860751533095,
+      "median_z": 7.76,
+      "source_xyz": [
+        1701649.8883686322,
+        3111698.3705369807,
+        7.76
+      ]
+    },
+    {
+      "training_station": 8,
+      "window_centre_offset": -1.77,
+      "count": 201,
+      "median_station": 8.001971263167762,
+      "median_offset": -1.7873709357607634,
+      "median_z": 7.756,
+      "source_xyz": [
+        1701648.6802527502,
+        3111699.2734101037,
+        7.756
+      ]
+    },
+    {
+      "training_station": 12,
+      "window_centre_offset": -3.4,
+      "count": 146,
+      "median_station": 12.005662333000728,
+      "median_offset": -3.4048413932279002,
+      "median_z": 7.7620000000000005,
+      "source_xyz": [
+        1701652.3677108318,
+        3111701.520275867,
+        7.7620000000000005
+      ]
+    },
+    {
+      "training_station": 12,
+      "window_centre_offset": -1.88,
+      "count": 185,
+      "median_station": 11.980249359079309,
+      "median_offset": -1.8933674304034904,
+      "median_z": 7.7620000000000005,
+      "source_xyz": [
+        1701651.139836342,
+        3111702.402048852,
+        7.7620000000000005
+      ]
+    },
+    {
+      "training_station": 16,
+      "window_centre_offset": -3.48,
+      "count": 149,
+      "median_station": 15.989361053478582,
+      "median_offset": -3.500709740806688,
+      "median_z": 7.764,
+      "source_xyz": [
+        1701654.822403714,
+        3111704.659309013,
+        7.764
+      ]
+    },
+    {
+      "training_station": 16,
+      "window_centre_offset": -1.98,
+      "count": 183,
+      "median_station": 15.987255490734723,
+      "median_offset": -1.9931267202367084,
+      "median_z": 7.765000000000001,
+      "source_xyz": [
+        1701653.611562694,
+        3111705.5574599025,
+        7.765000000000001
+      ]
+    },
+    {
+      "training_station": 20,
+      "window_centre_offset": -3.6,
+      "count": 73,
+      "median_station": 19.771437881079343,
+      "median_offset": -3.596710810809526,
+      "median_z": 7.764,
+      "source_xyz": [
+        1701657.156859798,
+        3111707.6364949537,
+        7.764
+      ]
+    },
+    {
+      "training_station": 20,
+      "window_centre_offset": -2.08,
+      "count": 103,
+      "median_station": 19.75769773359725,
+      "median_offset": -2.0833914808169496,
+      "median_z": 7.765000000000001,
+      "source_xyz": [
+        1701655.9344719392,
+        3111708.5287348935,
+        7.765000000000001
+      ]
+    }
+  ]
+}

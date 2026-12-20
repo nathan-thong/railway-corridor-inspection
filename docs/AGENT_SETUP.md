@@ -34,6 +34,10 @@ Nathan uses ChatGPT Plus. Model selections should conserve shared usage by match
 
 Use gpt-6-luna for routine bounded work such as fixture generation, documentation, inventory and straightforward tests. Use Sol for core implementation, integration and review. Reserve Astra for unresolved, high-value architecture or mathematical problems.
 
+When creating a subagent, explicitly set its model and reasoning effort according to this table. On runtimes that require a fresh context for a model override, supply a complete task brief without inherited conversation history. Check availability before falling back to the lead model. A completed worker must be replaced with a new appropriately configured worker if its model does not match the next assignment. Routine skill or plugin inventory and maintenance use Luna medium by default. For Luna assignments, use the current `gpt-6-luna` model rather than the older `gpt-5.6-luna`. A planning council may use several current Luna agents with distinct perspectives to conserve usage.
+
+Record the actual model and effort used for delegated work in milestone evidence, including deviations from this plan. During Phase 1 the data research, test and tooling workers inherited Sol. That allocation has been corrected for subsequent routine assignments.
+
 For Phase 1, start with the Sol implementation lead, a Luna data researcher and a Luna test agent. The lead can own ingestion directly when the task is small. Spawn a Sol pipeline engineer only when the task is large enough for productive independent work. Review the result after integration.
 
 Keep agents short-lived and tasks focused; avoid giving each agent the entire project history when a clear task-specific brief and repository instructions suffice. Do not run every role simultaneously, duplicate review work, or repeatedly retry a failing approach with the same model. Check available usage when the local host supports it. No fixed quota or per-model cost multiplier is assumed.

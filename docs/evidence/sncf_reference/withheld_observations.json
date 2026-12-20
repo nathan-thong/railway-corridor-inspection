@@ -1,0 +1,145 @@
+{
+  "source": "outputs/real_region/region.npz",
+  "source_sha256": "611ac42161dbf5fcac9552465be13484e857a9409fc1a3041416a09158b24f8d",
+  "coordinate_provenance": "Catalogue EPSG:3944+5720; embedded CRS absent",
+  "method": "Independent visual review of held-out perpendicular profiles only. Followed two narrow elevated ridges on negative-offset side. Within each manually selected offset window (\u00b10.06 m), station \u00b10.5 m and Z 7.72\u20137.80 m, selected actual source point nearest componentwise XYZ median. Heights are source Z. Windows and height band chosen from these profiles.",
+  "confidence": "Moderate for continuous paired elevated ridges; low for definitive rail identity. No surveyed labels or independent validation. Guide is broad region only. Pair lies off guide centre.",
+  "ambiguity": "Ridges may be rail-head-like surfaces. Surface returns and scan geometry can shift medians. No operational gauge or clearance inference.",
+  "observations": [
+    {
+      "nominal_station_m": 2,
+      "ridges": [
+        {
+          "offset_m": -3.126786368424117,
+          "station_m": 1.9908231984140083,
+          "source_xyz_m": [
+            1701646.1670000001,
+            3111693.651,
+            7.755
+          ],
+          "ridge_points": 155,
+          "window_offset_m": -3.14
+        },
+        {
+          "offset_m": -1.650975751946956,
+          "station_m": 1.9909776659552842,
+          "source_xyz_m": [
+            1701644.983,
+            3111694.5319999997,
+            7.753
+          ],
+          "ridge_points": 157,
+          "window_offset_m": -1.61
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 6,
+      "ridges": [
+        {
+          "offset_m": -3.240033857597018,
+          "station_m": 6.0036121296543,
+          "source_xyz_m": [
+            1701648.653,
+            3111696.8030000003,
+            7.7620000000000005
+          ],
+          "ridge_points": 155,
+          "window_offset_m": -3.24
+        },
+        {
+          "offset_m": -1.7492428513424543,
+          "station_m": 6.008825046977956,
+          "source_xyz_m": [
+            1701647.46,
+            3111697.6969999997,
+            7.763
+          ],
+          "ridge_points": 170,
+          "window_offset_m": -1.72
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 10,
+      "ridges": [
+        {
+          "offset_m": -3.3380760039391384,
+          "station_m": 10.015060338908683,
+          "source_xyz_m": [
+            1701651.126,
+            3111699.963,
+            7.765000000000001
+          ],
+          "ridge_points": 160,
+          "window_offset_m": -3.35
+        },
+        {
+          "offset_m": -1.845396889461882,
+          "station_m": 9.997680447018338,
+          "source_xyz_m": [
+            1701649.918,
+            3111700.84,
+            7.759
+          ],
+          "ridge_points": 149,
+          "window_offset_m": -1.83
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 14,
+      "ridges": [
+        {
+          "offset_m": -3.4618618057552224,
+          "station_m": 14.012008058762047,
+          "source_xyz_m": [
+            1701653.611,
+            3111703.096,
+            7.767
+          ],
+          "ridge_points": 152,
+          "window_offset_m": -3.44
+        },
+        {
+          "offset_m": -1.9371373436622317,
+          "station_m": 14.034353420071454,
+          "source_xyz_m": [
+            1701652.401,
+            3111704.024,
+            7.768
+          ],
+          "ridge_points": 168,
+          "window_offset_m": -1.93
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 18,
+      "ridges": [
+        {
+          "offset_m": -3.5521940524783417,
+          "station_m": 17.995286116458615,
+          "source_xyz_m": [
+            1701656.061,
+            3111706.238,
+            7.772
+          ],
+          "ridge_points": 153,
+          "window_offset_m": -3.54
+        },
+        {
+          "offset_m": -2.0485267191600114,
+          "station_m": 17.98094909293121,
+          "source_xyz_m": [
+            1701654.8460000001,
+            3111707.124,
+            7.775
+          ],
+          "ridge_points": 173,
+          "window_offset_m": -2.03
+        }
+      ]
+    }
+  ]
+}

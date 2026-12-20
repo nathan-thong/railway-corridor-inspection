@@ -38,3 +38,13 @@ Raw surveys and generated artifacts are excluded from version control. Contains 
 ## Roadmap
 
 See the [project charter](docs/PROJECT_CHARTER.md) for geometry estimation, configurable clearance analysis, original review interface and future evaluation. Those milestones depend on a verified ingestion baseline. The original starter archive was unavailable during this implementation, so the original four tests remain unverified.
+
+## Phase 2 — reference geometry
+
+```powershell
+.\.venv\Scripts\python.exe -m corridorlens geometry-demo --chunk-size 7
+```
+
+The synthetic geometry demonstration validates the input and projects the 64 known points onto an explicitly supplied, sloped centreline. It reports horizontal chainage, left-positive lateral offset and vertical-height error against analytic truth, together with projection counts and observation coverage. No rail identification or operational clearance conclusion is inferred from these results.
+
+The `geometry` command accepts a LAS/LAZ file and an explicit JSON reference in source coordinates. See [Phase 2 geometry and validation](docs/PHASE_2_GEOMETRY.md) for the reference format, provenance requirements, reproducible commands and coordinate definitions. The [SNCF reference evaluation](docs/evidence/sncf_reference/README.md) uses a manually corroborated 19.505 m supplied alignment with independent withheld annotations. Five withheld sections pass the demonstration consistency criteria. Independently surveyed track accuracy and automatic rail identification remain unverified.

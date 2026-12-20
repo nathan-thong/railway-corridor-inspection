@@ -1,0 +1,358 @@
+{
+  "source_sha256": "611ac42161dbf5fcac9552465be13484e857a9409fc1a3041416a09158b24f8d",
+  "reference_length_m": 19.505233284209925,
+  "source_reference": {
+    "vertices_source": [
+      [
+        1701644.5165478908,
+        3111692.72832699,
+        7.752332843987368
+      ],
+      [
+        1701656.545903324,
+        3111708.0824382743,
+        7.76626907669446
+      ]
+    ],
+    "origin_source": [
+      1701642.47,
+      3111693.92,
+      7.75
+    ],
+    "external_crs": "EPSG:3944+5720",
+    "coordinate_provenance": "SNCF catalogue RGF93-CC44 / NGF-IGN69; source has no embedded CRS",
+    "reference_provenance": "Supplied straight fit to six manually selected paired cap midpoints from stations 0,4,8,12,16,20 m; no holdout used. Not surveyed track truth.",
+    "source_sha256": "611ac42161dbf5fcac9552465be13484e857a9409fc1a3041416a09158b24f8d"
+  },
+  "training_midpoints_guide_m": [
+    [
+      0.2654163986226159,
+      -2.355700448488022,
+      7.75075
+    ],
+    [
+      4.000367385034762,
+      -2.4457245092586337,
+      7.756
+    ],
+    [
+      8.000316356801383,
+      -2.5414785054570364,
+      7.758
+    ],
+    [
+      11.992955846040019,
+      -2.6491044118156952,
+      7.7620000000000005
+    ],
+    [
+      15.988308272106654,
+      -2.746918230521698,
+      7.7645
+    ],
+    [
+      19.764567807338295,
+      -2.840051145813238,
+      7.7645
+    ]
+  ],
+  "withheld_annotations": [
+    {
+      "nominal_station_m": 2,
+      "ridges": [
+        {
+          "window_offset_m": -3.14,
+          "source_xyz_m": [
+            1701646.1670000001,
+            3111693.651,
+            7.755
+          ],
+          "station_m": 1.9908231984140083,
+          "offset_m": -3.126786368424117,
+          "ridge_points": 155
+        },
+        {
+          "window_offset_m": -1.61,
+          "source_xyz_m": [
+            1701644.983,
+            3111694.5319999997,
+            7.753
+          ],
+          "station_m": 1.9909776659552842,
+          "offset_m": -1.650975751946956,
+          "ridge_points": 157
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 6,
+      "ridges": [
+        {
+          "window_offset_m": -3.24,
+          "source_xyz_m": [
+            1701648.653,
+            3111696.8030000003,
+            7.7620000000000005
+          ],
+          "station_m": 6.0036121296543,
+          "offset_m": -3.240033857597018,
+          "ridge_points": 155
+        },
+        {
+          "window_offset_m": -1.72,
+          "source_xyz_m": [
+            1701647.46,
+            3111697.6969999997,
+            7.763
+          ],
+          "station_m": 6.008825046977956,
+          "offset_m": -1.7492428513424543,
+          "ridge_points": 170
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 10,
+      "ridges": [
+        {
+          "window_offset_m": -3.35,
+          "source_xyz_m": [
+            1701651.126,
+            3111699.963,
+            7.765000000000001
+          ],
+          "station_m": 10.015060338908683,
+          "offset_m": -3.3380760039391384,
+          "ridge_points": 160
+        },
+        {
+          "window_offset_m": -1.83,
+          "source_xyz_m": [
+            1701649.918,
+            3111700.84,
+            7.759
+          ],
+          "station_m": 9.997680447018338,
+          "offset_m": -1.845396889461882,
+          "ridge_points": 149
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 14,
+      "ridges": [
+        {
+          "window_offset_m": -3.44,
+          "source_xyz_m": [
+            1701653.611,
+            3111703.096,
+            7.767
+          ],
+          "station_m": 14.012008058762047,
+          "offset_m": -3.4618618057552224,
+          "ridge_points": 152
+        },
+        {
+          "window_offset_m": -1.93,
+          "source_xyz_m": [
+            1701652.401,
+            3111704.024,
+            7.768
+          ],
+          "station_m": 14.034353420071454,
+          "offset_m": -1.9371373436622317,
+          "ridge_points": 168
+        }
+      ]
+    },
+    {
+      "nominal_station_m": 18,
+      "ridges": [
+        {
+          "window_offset_m": -3.54,
+          "source_xyz_m": [
+            1701656.061,
+            3111706.238,
+            7.772
+          ],
+          "station_m": 17.995286116458615,
+          "offset_m": -3.5521940524783417,
+          "ridge_points": 153
+        },
+        {
+          "window_offset_m": -2.03,
+          "source_xyz_m": [
+            1701654.8460000001,
+            3111707.124,
+            7.775
+          ],
+          "station_m": 17.98094909293121,
+          "offset_m": -2.0485267191600114,
+          "ridge_points": 173
+        }
+      ]
+    }
+  ],
+  "withheld_residuals": [
+    {
+      "station_m": 2,
+      "chainage_m": 1.725834612777557,
+      "midpoint_lateral_residual_m": 0.007510865383803917,
+      "midpoint_height_residual_m": 0.00043406987481579536,
+      "ridge_centre_separation_m": 1.4753543049188547,
+      "ridge_laterals_m": [
+        -0.730166287127576,
+        0.7451880177912786
+      ],
+      "ridge_heights_m": [
+        0.0014209600900612625,
+        -0.0005528203400642874
+      ]
+    },
+    {
+      "station_m": 6,
+      "chainage_m": 5.74254155769141,
+      "midpoint_lateral_residual_m": 0.002050381366885539,
+      "midpoint_height_residual_m": 0.006064185578388764,
+      "ridge_centre_separation_m": 1.4904563348791888,
+      "ridge_laterals_m": [
+        -0.7431777860727089,
+        0.7472785488064799
+      ],
+      "ridge_heights_m": [
+        0.00555274869553274,
+        0.006575622461244789
+      ]
+    },
+    {
+      "station_m": 10,
+      "chainage_m": 9.74387065693656,
+      "midpoint_lateral_residual_m": 0.004867690542046872,
+      "midpoint_height_residual_m": 0.0027052885504882593,
+      "ridge_centre_separation_m": 1.4917797043896786,
+      "ridge_laterals_m": [
+        -0.7410221616008399,
+        0.7507575427888387
+      ],
+      "ridge_heights_m": [
+        0.005685766208687548,
+        -0.0002751891080755263
+      ]
+    },
+    {
+      "station_m": 14,
+      "chainage_m": 13.762119413743852,
+      "midpoint_lateral_residual_m": -0.0025607411708641428,
+      "midpoint_height_residual_m": 0.00533430264973566,
+      "ridge_centre_separation_m": 1.5248070128591638,
+      "ridge_laterals_m": [
+        -0.7649642476004455,
+        0.7598427652587183
+      ],
+      "ridge_heights_m": [
+        0.004828681608483064,
+        0.005839923690988258
+      ]
+    },
+    {
+      "station_m": 18,
+      "chainage_m": 17.728338510499558,
+      "midpoint_lateral_residual_m": -0.004384306368376351,
+      "midpoint_height_residual_m": 0.008500491256952094,
+      "ridge_centre_separation_m": 1.5028404784613927,
+      "ridge_laterals_m": [
+        -0.7558045455990716,
+        0.7470359328623211
+      ],
+      "ridge_heights_m": [
+        0.006981957600832716,
+        0.010019024913071476
+      ]
+    }
+  ],
+  "metrics": {
+    "withheld_pairs": 5,
+    "max_abs_midpoint_lateral_m": 0.007510865383803917,
+    "rms_midpoint_lateral_m": 0.004692357860444406,
+    "max_abs_midpoint_height_m": 0.008500491256952094,
+    "rms_midpoint_height_m": 0.005385062411806563,
+    "min_ridge_centre_separation_m": 1.4753543049188547,
+    "max_ridge_centre_separation_m": 1.5248070128591638,
+    "separation_spread_m": 0.04945270794030909
+  },
+  "annotation_consistency_limits_m": {
+    "max_abs_midpoint_lateral": 0.1,
+    "max_abs_midpoint_height": 0.05,
+    "separation_spread": 0.1
+  },
+  "annotation_consistency_pass": true,
+  "region_projection_counts": {
+    "outside_alignment": 14535,
+    "outside_lateral_limit": 396981,
+    "valid": 246222
+  },
+  "region_coverage": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "point_count": 25361,
+      "status": "observed"
+    },
+    {
+      "start": 2.0,
+      "end": 4.0,
+      "point_count": 25165,
+      "status": "observed"
+    },
+    {
+      "start": 4.0,
+      "end": 6.0,
+      "point_count": 25137,
+      "status": "observed"
+    },
+    {
+      "start": 6.0,
+      "end": 8.0,
+      "point_count": 25286,
+      "status": "observed"
+    },
+    {
+      "start": 8.0,
+      "end": 10.0,
+      "point_count": 25301,
+      "status": "observed"
+    },
+    {
+      "start": 10.0,
+      "end": 12.0,
+      "point_count": 25240,
+      "status": "observed"
+    },
+    {
+      "start": 12.0,
+      "end": 14.0,
+      "point_count": 25287,
+      "status": "observed"
+    },
+    {
+      "start": 14.0,
+      "end": 16.0,
+      "point_count": 25292,
+      "status": "observed"
+    },
+    {
+      "start": 16.0,
+      "end": 18.0,
+      "point_count": 25249,
+      "status": "observed"
+    },
+    {
+      "start": 18.0,
+      "end": 19.505233284209925,
+      "point_count": 18904,
+      "status": "observed"
+    }
+  ],
+  "limitations": "Observed paired elevated cap-like ridges support a candidate alignment only. Withheld sections are independently annotated from the same scan, not surveyed ground truth. Ridge-centre separation is not operational gauge. Coverage counts are observation presence only.",
+  "attribution": "SNCF R\u00e9seau, Nuage de points 3D des infrastructures ferroviaires, ODbL 1.0"
+}

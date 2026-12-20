@@ -1,0 +1,23 @@
+{
+  "vertices_source": [
+    [
+      1701644.5165478908,
+      3111692.72832699,
+      7.752332843987368
+    ],
+    [
+      1701656.545903324,
+      3111708.0824382743,
+      7.76626907669446
+    ]
+  ],
+  "origin_source": [
+    1701642.47,
+    3111693.92,
+    7.75
+  ],
+  "external_crs": "EPSG:3944+5720",
+  "coordinate_provenance": "SNCF catalogue RGF93-CC44 / NGF-IGN69; source has no embedded CRS",
+  "reference_provenance": "Supplied straight fit to six manually selected paired cap midpoints from stations 0,4,8,12,16,20 m; no holdout used. Not surveyed track truth.",
+  "source_sha256": "611ac42161dbf5fcac9552465be13484e857a9409fc1a3041416a09158b24f8d"
+}
