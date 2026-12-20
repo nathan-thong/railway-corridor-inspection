@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corridorlens"
+version = "0.1.0"
+description = "Independent railway LiDAR ingestion and inspection demonstration"
+requires-python = ">=3.12"
+dependencies = [
+    "laspy[lazrs]==2.7.0",
+    "lazrs==0.8.2",
+    "numpy==2.5.5",
+    "pyproj==3.8.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+corridorlens = "corridorlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
