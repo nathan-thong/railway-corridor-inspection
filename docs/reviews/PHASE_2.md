@@ -87,6 +87,8 @@ Oversight independently reran the 64-test baseline, accepted synthetic fixtures 
 
 After those fixes, the latest Luna regression worker ran the full suite (72 passed in 9.33 seconds). The final implementation-lead run `python -m pytest -q --basetemp outputs/pytest-phase2-release --tb=short` using the project virtual environment passed **72 tests in 7.81 seconds**. `pip check` found no broken requirements. The real Phase 1 report and the synthetic geometry report both remained byte-identical to their earlier saved results.
 
+Before publication, the source-specific reference SHA-256 was enforced at the geometry CLI boundary, with both matching and deliberately mismatched identities exercised in the existing integration test. The final publication run (`python -m pytest -q --basetemp outputs/pytest-phase2-publication --tb=short`) passed **72 tests in 8.87 seconds**, `pip check` was clean, and the full-source reference geometry report remained byte-identical. A delegated follow-up hit the shared usage limit, so the implementation lead completed this focused regression directly. Nathan's updated efficiency and checkpoint guidance is recorded in [agent setup](../AGENT_SETUP.md#efficiency-and-pacing).
+
 ## Agent allocation
 
 The implementation lead handled core code and integration. All task-specific workers were the latest `gpt-6-luna`, medium reasoning effort, with fresh bounded briefs and exclusive writing scope where applicable:

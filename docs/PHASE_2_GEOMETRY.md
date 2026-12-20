@@ -12,7 +12,7 @@ For uncompressed LAS, the reader also compares the declared point extent with EO
 
 ## Supplied reference alignment
 
-Reference JSON is a declared source-coordinate polyline, together with its provenance and the origin and coordinate provenance used for geometry. For example, the following is an illustrative synthetic local metric reference, not a surveyed railway alignment:
+Reference JSON is a declared source-coordinate polyline, together with its provenance and the origin and coordinate provenance used for geometry. Source-specific references can include `source_sha256`, which must match the input file before processing. For example, the following is an illustrative synthetic local metric reference, not a surveyed railway alignment:
 
 ```json
 {

@@ -42,6 +42,18 @@ For Phase 1, start with the Sol implementation lead, a Luna data researcher and 
 
 Keep agents short-lived and tasks focused; avoid giving each agent the entire project history when a clear task-specific brief and repository instructions suffice. Do not run every role simultaneously, duplicate review work, or repeatedly retry a failing approach with the same model. Check available usage when the local host supports it. No fixed quota or per-model cost multiplier is assumed.
 
+## Efficiency and pacing
+
+The objective is steady, verified progress within Nathan's shared usage budget. Prefer smaller work packages and fewer active agents. Do not introduce artificial delays or sacrifice correctness to save tokens.
+
+- Use current `gpt-6-luna` at low effort for simple inventory, file checks and direct documentation edits; use medium for bounded tests, data research and planning. Start with one worker when delegation helps, and add a second only for an independent deliverable or required independent review. Reserve a larger council for a genuine cross-cutting decision.
+- Give a worker a short standalone brief with exact paths, a narrow file scope, inputs, expected result and stopping condition. Do not send full conversation history, repeated background documents or unrelated outputs. Include the relevant repository instructions by reference.
+- Read only the files and sections needed for the active work package. Batch related reads and checks, cap verbose tool output, and report counts, defects and reproduction commands rather than full logs. Store large investigation artifacts under ignored outputs and link to concise evidence.
+- Implement one dependency-ordered slice at a time. Run focused tests while iterating and the full suite at integration/release checkpoints. Avoid repeated equivalent end-to-end runs unless evidence changes or review requires them.
+- Send oversight a single concise update per meaningful milestone or architecture decision. Wait for a response instead of frequent status polling or parallel duplicate reviews. Reuse existing evidence, and group findings into one corrective pass where practical.
+- Check shared usage at major transitions or after a clear limit warning, rather than on every call. If a worker reaches a limit, do not repeatedly relaunch it or escalate to an expensive model simply to avoid waiting. Complete the current task locally when feasible, preserve the evidence, and schedule optional later work for an available budget.
+- Maintain a concise milestone report and decision record so later agents can resume from files instead of reconstructing long chat history. Avoid speculative features, setup churn and broad research before an actual dependency justifies them.
+
 ## Phase 1 delegation
 
 | Task | Agent | Depends on | Deliverable |

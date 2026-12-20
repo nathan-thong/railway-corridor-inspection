@@ -41,6 +41,8 @@ Explicitly select the assigned model when spawning an agent. Use `gpt-6-luna` fo
 
 Do not assume multiple agents improve a small task. Activate only the roles needed for the current milestone.
 
+Keep token spend deliberate using the [efficiency and pacing rules](docs/AGENT_SETUP.md#efficiency-and-pacing). Batch related checks, use short fresh-context briefs and concise evidence, and wait for meaningful milestone or review updates. If shared usage is near its limit, finish the current bounded task safely before starting optional work.
+
 ## Definition of done
 
 A milestone is ready for oversight when the agreed acceptance criteria are mapped to evidence or explicit gaps, tests and reproduction commands are recorded, dataset provenance is traceable, limitations are stated, and the implementation lead has reviewed the integrated changes.

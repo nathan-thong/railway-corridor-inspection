@@ -56,6 +56,9 @@ def geometry_report(path, reference, *, chunk_size, max_lateral_distance, interv
         provenance=reference.get("coordinate_provenance"), local_metric=local_metric,
         chunk_size=chunk_size,
     )
+    expected_sha256 = reference.get("source_sha256")
+    if expected_sha256 is not None and expected_sha256 != cloud.source_sha256:
+        raise ValueError("Reference source SHA-256 does not match the supplied point cloud")
     alignment = TrackAlignment(cloud.frame.to_local(reference["vertices_source"]))
     report = evaluate_reference(
         cloud, alignment, max_lateral_distance=max_lateral_distance,

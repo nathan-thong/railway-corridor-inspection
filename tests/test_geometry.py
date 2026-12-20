@@ -5,6 +5,7 @@ with no random sampling. Absolute tolerance is 1e-8 m for floating-point math.
 """
 
 import json
+from hashlib import sha256
 import subprocess
 import sys
 
@@ -203,6 +204,7 @@ def test_supplied_reference_cli_and_streaming_evaluation(tmp_path):
         'origin_source': [100, 200, 10], 'local_metric': True,
         'coordinate_provenance': 'Synthetic local metre coordinates',
         'reference_provenance': 'Analytic horizontal line from x=100 to x=110',
+        'source_sha256': sha256(path.read_bytes()).hexdigest(),
     }
     reference_path = tmp_path / 'reference.json'
     reference_path.write_text(json.dumps(reference), encoding='utf-8')
@@ -235,4 +237,13 @@ def test_supplied_reference_cli_and_streaming_evaluation(tmp_path):
                       '--interval-length', 4)
     assert command.returncode == 2
     assert 'Ineligible point cloud' in command.stderr
+    assert not command.stdout
+
+    # A source-specific reference cannot be silently reused for another file.
+    reference['source_sha256'] = '0' * 64
+    reference_path.write_text(json.dumps(reference), encoding='utf-8')
+    command = run_cli('geometry', path, reference_path, '--max-lateral-distance', 2,
+                      '--interval-length', 4)
+    assert command.returncode == 2
+    assert 'SHA-256 does not match' in command.stderr
     assert not command.stdout
