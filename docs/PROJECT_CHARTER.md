@@ -9,7 +9,7 @@
 | Owner | Nathan Thong |
 | Visibility | Public from inception |
 | Repository URL | https://github.com/nathan-thong/railway-corridor-inspection |
-| Status | Phase 1 accepted by oversight; Phase 2 supplied-reference and real annotation-consistency evaluation tested, final review requested |
+| Status | Phases 1–4 independently accepted within demonstration scope, including the Phase 4 desktop release. Cross-platform performance remains open for Phase 5. |
 
 ## Mission
 

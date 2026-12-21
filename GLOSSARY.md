@@ -22,6 +22,8 @@ Terms for the independent railway corridor inspection demonstration and its evid
 
 **Infringement candidate**: An observation or group of observations meeting a configured geometric criterion against a **Demonstration envelope**, for inspection and review.
 
+**Boundary uncertainty**: A valid projected observation within the configured distance of the **Demonstration envelope** boundary, on either side.
+
 **Unknown**: An analysis state where the available evidence is insufficient, ambiguous or invalid for the intended conclusion.
 
 **Synthetic ground truth**: Known, independently specified reference geometry or observations generated for evaluating the demonstration.

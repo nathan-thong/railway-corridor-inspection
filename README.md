@@ -48,3 +48,35 @@ See the [project charter](docs/PROJECT_CHARTER.md) for geometry estimation, conf
 The synthetic geometry demonstration validates the input and projects the 64 known points onto an explicitly supplied, sloped centreline. It reports horizontal chainage, left-positive lateral offset and vertical-height error against analytic truth, together with projection counts and observation coverage. No rail identification or operational clearance conclusion is inferred from these results.
 
 The `geometry` command accepts a LAS/LAZ file and an explicit JSON reference in source coordinates. See [Phase 2 geometry and validation](docs/PHASE_2_GEOMETRY.md) for the reference format, provenance requirements, reproducible commands and coordinate definitions. The [SNCF reference evaluation](docs/evidence/sncf_reference/README.md) uses a manually corroborated 19.505 m supplied alignment with independent withheld annotations. Five withheld sections pass the demonstration consistency criteria. Independently surveyed track accuracy and automatic rail identification remain unverified.
+
+## Phase 3 — hands-on inspection demo
+
+From the repository root, run the synthetic inspection without downloading any real data:
+
+```powershell
+.\.venv\Scripts\python.exe -m corridorlens inspect-demo --output outputs/inspection-demo.json
+.\.venv\Scripts\python.exe -m corridorlens inspect-demo --boundary-tolerance 0.10 --output outputs/inspection-demo-tolerance.json
+```
+
+The default 0.05 m boundary tolerance produces 3 candidates, 4 boundary uncertainties, 4 outside-envelope points and 2 out-of-scope projections from 13 synthetic source points. Widening the tolerance to 0.10 m changes one outside point to boundary uncertainty. Both JSON reports retain full-resolution selected evidence and chainage interval status.
+
+With the verified SNCF file, run the illustrative envelope against the supplied reference:
+
+```powershell
+.\.venv\Scripts\python.exe -m corridorlens inspect data/raw/railway_000035.laz docs/evidence/sncf_reference/reference.json configs/demonstration_envelope.json --max-lateral-distance 2 --interval-length 2 --minimum-points 10 --output outputs/sncf-inspection.json
+```
+
+See [Phase 3 inspection contract and demonstration](docs/PHASE_3_INSPECTION.md) for the polygon format, report semantics and reproduction details. The results identify geometric candidates for review, with unresolved geometry and sparse coverage reported explicitly. The envelope is illustrative and carries no operational railway clearance authority.
+
+## Phase 4 — inspection viewer
+
+Generate the local [viewer bundle](docs/PHASE_4_PROTOTYPE.md) from the verified source and run the React/Three.js prototype:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/export_viewer_bundle.py
+cd dashboard
+npm ci
+npm run dev -- --port 5175
+```
+
+The exporter expects the previously generated real region and `outputs/sncf-inspection-release.json`; the linked viewer instructions include complete reproduction commands. Browse `http://127.0.0.1:5175/` to explore the linked 3D view, cross-section, findings and evidence inspector. Display buffers are generated locally and ignored by Git. The desktop release has passed [independent oversight acceptance](docs/reviews/PHASE_4_OVERSIGHT.md). The [rendering review](docs/reviews/PHASE_4_REFINEMENT.md) documents measured desktop performance and the diagnostic benchmark; MacBook performance remains unverified.

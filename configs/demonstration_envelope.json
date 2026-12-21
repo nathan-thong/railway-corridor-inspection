@@ -1,0 +1,7 @@
+{
+  "version": "demo-1",
+  "units": "m",
+  "provenance": "Illustrative rectangle above the supplied reference rail-head level; no operational standard",
+  "vertices": [[-1.5, 0.5], [1.5, 0.5], [1.5, 3.0], [-1.5, 3.0]],
+  "boundary_tolerance_m": 0.05
+}

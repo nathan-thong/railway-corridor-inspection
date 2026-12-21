@@ -69,7 +69,7 @@ def project_points(points, alignment: TrackAlignment, *, max_lateral_distance, t
         start, end = alignment.vertices[index:index + 2]
         direction = (end[:2] - start[:2]) / length
         displacement = points[:, :2] - start[:2]
-        along = displacement @ direction
+        along = displacement[:, 0] * direction[0] + displacement[:, 1] * direction[1]
         clamped = np.clip(along, 0.0, length)
         fraction = clamped / length
         residual = displacement - clamped[:, None] * direction
@@ -86,7 +86,8 @@ def project_points(points, alignment: TrackAlignment, *, max_lateral_distance, t
         tied = np.abs(distance - nearest) <= tie_tolerance
         # Adjacent segments agree at a vertex on the centreline or on a collinear
         # continuation. A non-collinear off-centre tie has no unique lateral frame.
-        same_direction = np.abs(best_direction @ direction - 1.0) <= 1e-12
+        direction_dot = best_direction[:, 0] * direction[0] + best_direction[:, 1] * direction[1]
+        same_direction = np.abs(direction_dot - 1.0) <= 1e-12
         shared_vertex = (
             (np.abs(candidate_chainage - chainage) <= tie_tolerance)
             & (np.abs(candidate_height - height) <= tie_tolerance)
@@ -133,7 +134,7 @@ def summarize_coverage(result, alignment: TrackAlignment, *, interval_length, mi
         interval_count = max(1, math.ceil(quotient))
     edges = np.arange(interval_count, dtype=float) * interval_length
     edges = np.unique(np.append(edges[edges < alignment.length], alignment.length))
-    counts, _ = np.histogram(result.chainage[result.status == "valid"], bins=edges)
+    counts = chainage_histogram(result.chainage[result.status == "valid"], edges)
     return [
         {
             "start": float(edges[index]),
@@ -143,6 +144,16 @@ def summarize_coverage(result, alignment: TrackAlignment, *, interval_length, mi
         }
         for index, count in enumerate(counts)
     ]
+
+
+def chainage_histogram(stations, edges):
+    """Assign boundary-roundoff consistently, including the final inclusive edge."""
+    stations = np.asarray(stations, dtype=float)
+    right = np.minimum(np.searchsorted(edges, stations, side="left"), len(edges) - 1)
+    boundary = edges[right]
+    tolerance = np.maximum(1e-12, 4 * np.abs(np.spacing(boundary)))
+    snapped = np.where(np.abs(stations - boundary) <= tolerance, boundary, stations)
+    return np.histogram(snapped, bins=edges)[0]
 
 
 def evaluate_reference(cloud, alignment: TrackAlignment, *, max_lateral_distance, interval_length, minimum_points=1):

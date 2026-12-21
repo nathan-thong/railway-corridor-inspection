@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+/.pytest-regression-*/
 build/
 dist/
 data/
@@ -12,3 +13,10 @@ starter-recovery/
 *.laz
 *.zip
 .env
+dashboard/node_modules/
+dashboard/dist/
+dashboard/public/runs/
+.impeccable/review/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.agents/skills/impeccable/
