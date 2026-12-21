@@ -24,6 +24,7 @@ interface ViewState {
   controls: OrbitControls
   render: () => void
   reset: () => void
+  setView: (preset: 'overview' | 'side' | 'top') => void
   benchmark: () => Promise<BenchmarkReport>
 }
 
@@ -58,7 +59,8 @@ export function Viewport({ run, finding, chainage, density, reset, onRender, foc
     renderer.outputColorSpace = THREE.SRGBColorSpace
     element.appendChild(renderer.domElement)
     renderer.domElement.setAttribute('aria-label', 'Interactive 3D track-relative point cloud')
-    renderer.domElement.setAttribute('role', 'img')
+    renderer.domElement.setAttribute('aria-describedby', 'camera-instructions')
+    renderer.domElement.tabIndex = 0
     const length = run.report.coverage.at(-1)?.end ?? 20
     const camera = new THREE.PerspectiveCamera(48, 1, 0.05, 250)
     const controls = new OrbitControls(camera, renderer.domElement)
@@ -67,8 +69,22 @@ export function Viewport({ run, finding, chainage, density, reset, onRender, foc
     controls.enableDamping = false
     controls.screenSpacePanning = true
     const resetCamera = () => {
-      camera.position.set(length * 0.88, 10.5, 15.5)
       controls.target.set(length * 0.46, 1.2, 0)
+      const fit = Math.max(1, 1.55 / camera.aspect)
+      camera.position.copy(controls.target).add(new THREE.Vector3(length * 0.42, 9.3, 15.5).multiplyScalar(fit))
+      controls.update()
+    }
+    const setView = (preset: 'overview' | 'side' | 'top') => {
+      if (!controls.enabled) return
+      if (preset === 'overview') {
+        resetCamera()
+        return
+      }
+      controls.target.set(length / 2, 1.2, 0)
+      const distance = Math.max(12, length * 0.85) * Math.max(1, 1.55 / camera.aspect)
+      camera.position.copy(controls.target).add(preset === 'side'
+        ? new THREE.Vector3(0, 0, distance)
+        : new THREE.Vector3(0, distance, 0.01))
       controls.update()
     }
     resetCamera()
@@ -151,10 +167,37 @@ export function Viewport({ run, finding, chainage, density, reset, onRender, foc
       renderer.setSize(width, height, false)
       render()
     }
+    const onCameraKey = (event: KeyboardEvent) => {
+      if (!controls.enabled || event.altKey || event.ctrlKey || event.metaKey) return
+      const horizontal = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+      const vertical = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
+      const zoom = event.key === '+' || event.key === '=' ? 0.85 : event.key === '-' ? 1.18 : 1
+      if (!horizontal && !vertical && zoom === 1) return
+      event.preventDefault()
+      const offset = camera.position.clone().sub(controls.target)
+      if (event.shiftKey && (horizontal || vertical)) {
+        const step = offset.length() * 0.055
+        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion)
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion)
+        const delta = right.multiplyScalar(horizontal * step).addScaledVector(up, -vertical * step)
+        controls.target.add(delta)
+        camera.position.add(delta)
+      } else {
+        const spherical = new THREE.Spherical().setFromVector3(offset)
+        spherical.theta += horizontal * 0.12
+        spherical.phi += vertical * 0.12
+        spherical.makeSafe()
+        spherical.radius = THREE.MathUtils.clamp(spherical.radius * zoom, controls.minDistance, controls.maxDistance)
+        camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical))
+      }
+      controls.update()
+      render()
+    }
+    renderer.domElement.addEventListener('keydown', onCameraKey)
     controls.addEventListener('change', render)
     const observer = new ResizeObserver(resize)
     observer.observe(element)
-    view.current = { points, marker, section, camera, controls, render, reset: resetCamera,
+    view.current = { points, marker, section, camera, controls, render, reset: resetCamera, setView,
       benchmark: async () => {
         measuring = true
         controls.enabled = false
@@ -168,8 +211,10 @@ export function Viewport({ run, finding, chainage, density, reset, onRender, foc
       },
     }
     resize()
+    resetCamera()
     return () => {
       observer.disconnect()
+      renderer.domElement.removeEventListener('keydown', onCameraKey)
       lifetime.abort()
       if (pendingFrame) cancelAnimationFrame(pendingFrame)
       controls.dispose()
@@ -228,9 +273,13 @@ export function Viewport({ run, finding, chainage, density, reset, onRender, foc
     <div className="canvas-host" ref={host} />
     {error && <div className="viewport-error">{error}</div>}
     <div className="viewport-label">Track-relative point cloud</div>
+    <div className="camera-views" aria-label="Camera viewpoints">
+      {(['overview', 'side', 'top'] as const).map(preset => <button key={preset} className="camera-button" disabled={!!error || benchmarkRunning} onClick={() => view.current?.setView(preset)}>{preset === 'overview' ? 'Overview' : preset === 'side' ? 'Side' : 'Top'}</button>)}
+      <details className="camera-help"><summary>Controls</summary><p id="camera-instructions">Drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan. Focus the 3D view for arrow-key orbit, Shift + arrows to pan, and + / − to zoom.</p></details>
+    </div>
     <div className="viewport-legend"><span><i className="legend-cloud" /> Survey points</span><span><i className="legend-envelope" /> Envelope</span><span><i className="legend-candidate" /> Candidate</span></div>
     <div className="viewport-count">{formatCount(Math.floor(run.manifest.point_count * density / 100))} display points</div>
-    <div className="viewport-help">Drag to orbit · Scroll to zoom · Right drag to pan</div>
+    <div className="viewport-help">Drag to orbit · Controls for keyboard and touch</div>
     {benchmarkMode && <div className="benchmark-panel"><button className="button" onClick={() => void runBenchmark()} disabled={benchmarkRunning}>{benchmarkRunning ? 'Measuring orbit…' : 'Measure rendering'}</button>{benchmarkError && <p>{benchmarkError}</p>}{benchmark && <pre>{JSON.stringify(benchmark, null, 2)}</pre>}</div>}
   </div>
 }

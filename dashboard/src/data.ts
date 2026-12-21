@@ -27,8 +27,8 @@ async function fetchJSON<T>(path: string, signal: AbortSignal): Promise<T> {
   return await response.json() as T
 }
 
-export async function fetchBinary(path: string, signal: AbortSignal): Promise<ArrayBuffer> {
-  const response = await fetch(`${base}${path}`, { signal })
+export async function fetchBinary(path: string, signal: AbortSignal, cache: RequestCache = 'default'): Promise<ArrayBuffer> {
+  const response = await fetch(`${base}${path}`, { signal, cache })
   if (!response.ok) throw new Error(`Could not load ${path}.`)
   return response.arrayBuffer()
 }
